@@ -16,10 +16,10 @@ html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:Rajdhani,sans-serif;overflow-x:hidden;cursor:none;}
 
 /* ===== CURSOR ===== */
-.cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;width:12px;height:12px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 15px var(--accent),0 0 30px rgba(0,212,255,0.5);transition:transform 0.08s,width 0.2s,height 0.2s;mix-blend-mode:screen;}
-.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9998;width:36px;height:36px;border:1px solid rgba(0,212,255,0.6);border-radius:50%;transform:translate(-50%,-50%);transition:all 0.15s ease;}
-.cursor.hov{width:40px;height:40px;background:rgba(0,212,255,0.15);box-shadow:0 0 30px var(--accent);}
-.cursor-ring.hov{width:60px;height:60px;border-color:var(--accent);}
+.cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;width:8px;height:8px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9998;width:28px;height:28px;border:1px solid rgba(0,212,255,0.5);border-radius:50%;transform:translate(-50%,-50%);transition:left 0.12s ease,top 0.12s ease;}
+.cursor
+.cursor-ring
 .trail{position:fixed;pointer-events:none;z-index:9997;border-radius:50%;transform:translate(-50%,-50%);transition:opacity 0.3s;}
 
 /* ===== SCANLINES ===== */
@@ -88,8 +88,8 @@ nav.sc{padding:0.6rem 2.5rem;background:rgba(4,6,15,0.95);box-shadow:0 4px 30px 
 .hero-name{font-family:Orbitron,monospace;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:0.5rem;animation:fU 0.7s 0.1s ease both;cursor:pointer;}
 .hero-name .first{color:var(--text);}
 .hero-name .last{display:block;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(0,212,255,0.4));}
-.hero-name.glitch .last{animation:glitch 0.4s ease;}
-@keyframes glitch{0%,100%{filter:drop-shadow(0 0 20px rgba(0,212,255,0.4))}25%{filter:drop-shadow(-3px 0 0 #ff0000) drop-shadow(3px 0 0 #00ffff);transform:skew(-1deg)}75%{filter:drop-shadow(3px 0 0 #ff0000) drop-shadow(-3px 0 0 #00ffff);transform:skew(1deg)}}
+.hero-name
+25%{filter:drop-shadow(-3px 0 0 #ff0000) drop-shadow(3px 0 0 #00ffff);transform:skew(-1deg)}75%{filter:drop-shadow(3px 0 0 #ff0000) drop-shadow(-3px 0 0 #00ffff);transform:skew(1deg)}}
 .hero-title{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;animation:fU 0.7s 0.2s ease both;}
 .hero-title-text{font-family:"Share Tech Mono",monospace;font-size:0.78rem;letter-spacing:0.15em;color:var(--accent2);min-width:220px;}
 .hero-title-line{flex:1;height:1px;background:linear-gradient(90deg,var(--accent2),transparent);max-width:80px;}
@@ -383,7 +383,7 @@ footer::before{content:"";position:absolute;width:400px;height:400px;border-radi
 <body>
 <div class="cursor" id="cur"></div>
 <div class="cursor-ring" id="cur2"></div>
-<div id="particles"></div>
+
 <div id="loader">
   <div class="ld-logo">AYMEN <span>AAINOUSS</span></div>
   <div class="ld-lines"><div class="ld-line"></div><div class="ld-line"></div><div class="ld-line"></div><div class="ld-line"></div><div class="ld-line"></div></div>
@@ -746,35 +746,50 @@ footer::before{content:"";position:absolute;width:400px;height:400px;border-radi
 </div>
 
 <script>
-var lMsgs=["CHARGEMENT DES ASSETS...","INITIALISATION UNITY...","COMPILATION C# SCRIPTS...","RENDU VR SHADERS...","BIENVENUE !"];
+// Loader
+var lMsgs=["CHARGEMENT...","INITIALISATION...","BIENVENUE !"];
 var ls=0,lbar=document.getElementById("lb2"),ltxt=document.getElementById("ltxt"),lpct=document.getElementById("lpct");
-var li=setInterval(function(){ls++;var p=ls*20;lbar.style.width=p+"%";ltxt.textContent=lMsgs[ls-1]||"";lpct.textContent=p+"%";if(ls>=5){clearInterval(li);setTimeout(function(){var l=document.getElementById("loader");l.style.transition="opacity 0.6s";l.style.opacity="0";setTimeout(function(){l.style.display="none";boot();},600);},400);}},220);
-function boot(){initParticles();animStats();setTimeout(animBars,600);startTW();updateVisits();initReveal();init3DHover();}
-function initParticles(){var c=document.getElementById("particles");for(var i=0;i<40;i++){var p=document.createElement("div");p.className="particle";var x=Math.random()*100,dur=8+Math.random()*15,delay=Math.random()*10,dx=(Math.random()-0.5)*200,sz=1+Math.random()*2;p.style.cssText="left:"+x+"%;--dx:"+dx+"px;animation-duration:"+dur+"s;animation-delay:"+delay+"s;width:"+sz+"px;height:"+sz+"px;";c.appendChild(p);}}
-var cx=0,cy=0,rx=0,ry=0,cur=document.getElementById("cur"),cur2=document.getElementById("cur2");
-document.addEventListener("mousemove",function(e){cx=e.clientX;cy=e.clientY;cur.style.left=cx+"px";cur.style.top=cy+"px";});
-(function aR(){rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;cur2.style.left=rx+"px";cur2.style.top=ry+"px";requestAnimationFrame(aR);})();
-document.querySelectorAll("a,button,.pj-c,.gi,.sk-c,.info-i,.lang-c,.tm-c,.seek-c,.ct-card").forEach(function(el){el.addEventListener("mouseenter",function(){cur.classList.add("hov");cur2.classList.add("hov");});el.addEventListener("mouseleave",function(){cur.classList.remove("hov");cur2.classList.remove("hov");});});
+var li=setInterval(function(){ls++;var p=ls*33;lbar.style.width=Math.min(p,100)+"%";ltxt.textContent=lMsgs[ls-1]||"";lpct.textContent=Math.min(p,100)+"%";if(ls>=3){clearInterval(li);setTimeout(function(){var l=document.getElementById("loader");l.style.transition="opacity 0.5s";l.style.opacity="0";setTimeout(function(){l.style.display="none";boot();},500);},300);}},300);
+
+function boot(){animStats();setTimeout(animBars,600);startTW();initReveal();}
+
+// Curseur simple
+var cur=document.getElementById("cur"),cur2=document.getElementById("cur2");
+document.addEventListener("mousemove",function(e){cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";cur2.style.left=e.clientX+"px";cur2.style.top=e.clientY+"px";});
 window.addEventListener("scroll",function(){document.getElementById("nav").classList.toggle("sc",window.scrollY>50);document.getElementById("stBtn").classList.toggle("vis",window.scrollY>400);document.getElementById("shareBtn").classList.toggle("vis",window.scrollY>400);});
+
+// Pages
 function showPage(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});document.getElementById("page-"+id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function gotoHome(){showPage("home");}
-var twT=["Aainouss","Developer","VR Student","Game Creator"],twS=["Game Developer and VR","Unity - C# - Unreal","Realite Virtuelle et AR","Createur d'experiences"],twI=0,twC=0,twD=false;
+
+// Typewriter
+var twT=["Aainouss","Developer","VR Student","Game Creator"],twS=["Game Developer and VR","Unity - C# - Unreal","Realite Virtuelle et AR","Createur d experiences"],twI=0,twC=0,twD=false;
 function startTW(){twStep();}
 function twStep(){var sp=document.getElementById("twSpan"),sub=document.getElementById("twSub"),tgt=twT[twI];if(!twD){if(twC<tgt.length){sp.textContent=tgt.slice(0,++twC);setTimeout(twStep,80);}else{sub.textContent=twS[twI];twD=true;setTimeout(twStep,2500);}}else{if(twC>0){sp.textContent=tgt.slice(0,--twC);setTimeout(twStep,45);}else{twD=false;twI=(twI+1)%twT.length;setTimeout(twStep,300);}}}
-function animStats(){document.querySelectorAll(".stat-num[data-t]").forEach(function(el){var t=parseInt(el.getAttribute("data-t")),c=0;var iv=setInterval(function(){c=Math.min(c+1,t);el.textContent=c;if(c>=t)clearInterval(iv);},120);});}
+
+// Stats
+function animStats(){document.querySelectorAll(".stat-num[data-t]").forEach(function(el){var t=parseInt(el.getAttribute("data-t")),c=0;var iv=setInterval(function(){c=Math.min(c+2,t);el.textContent=c;if(c>=t)clearInterval(iv);},80);});}
+
+// Barres compétences
 function animBars(){document.querySelectorAll(".sk-bar").forEach(function(b){setTimeout(function(){b.style.width=b.getAttribute("data-w")+"%";},200);});}
 var sObs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)animBars();});},{threshold:0.3});
 var sg=document.getElementById("skG");if(sg)sObs.observe(sg);
+
+// Scroll reveal
 function initReveal(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add("visible");});},{threshold:0.1,rootMargin:"0px 0px -50px 0px"});document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(function(el){obs.observe(el);});}
-function init3DHover(){document.querySelectorAll(".pj-c").forEach(function(card){card.addEventListener("mousemove",function(e){var r=card.getBoundingClientRect();var dx=(e.clientX-r.left-r.width/2)/r.width*15;var dy=(e.clientY-r.top-r.height/2)/r.height*10;card.style.transform="translateY(-8px) rotateX("+(dy*-1)+"deg) rotateY("+dx+"deg)";card.style.boxShadow="0 30px 60px rgba(0,212,255,0.15),"+(dx*2)+"px "+(dy*2)+"px 20px rgba(0,212,255,0.1)";});card.addEventListener("mouseleave",function(){card.style.transform="";card.style.boxShadow="";});});}
-function updateVisits(){var v=parseInt(localStorage.getItem("pv")||"0")+1;localStorage.setItem("pv",v);var d=v>999?Math.floor(v/100)/10+"k":v;var el=document.getElementById("vb");if(el)el.textContent=" "+d+" visites";}
+
+// Share
 function doShare(){var url=window.location.href;if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){showToast("Lien copie !");});}
+
+// Toast
 function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},3000);}
-var eN=0;
-function doEgg(){eN++;if(eN>=5){eN=0;document.getElementById("hname").classList.add("glitch");setTimeout(function(){document.getElementById("hname").classList.remove("glitch");},400);var egg=document.getElementById("egg");egg.classList.add("show");showToast("Easter Egg trouve !");setTimeout(function(){egg.classList.remove("show");},2500);}}
+
+// Lightbox
 function openLB(el){var img=el.querySelector("img");document.getElementById("lbImg").src=img.src;document.getElementById("lightbox").classList.add("open");}
 function closeLB(){document.getElementById("lightbox").classList.remove("open");}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLB();});
+
+// Contact
 function doMail(){var n=document.getElementById("fn").value,e=document.getElementById("fe").value,s=document.getElementById("fs").value,m=document.getElementById("fm").value;if(!n||!e||!m){showToast("Veuillez remplir tous les champs.");return;}var url="https://mail.google.com/mail/?view=cm&to=aymenaainouss0@gmail.com&su="+encodeURIComponent(s||"Contact Portfolio")+"&body="+encodeURIComponent("De: "+n+" ("+e+")\n\n"+m);window.open(url,"_blank");document.getElementById("fsucc").style.display="block";showToast("Redirection vers Gmail...");}
 </script>
 </body>
